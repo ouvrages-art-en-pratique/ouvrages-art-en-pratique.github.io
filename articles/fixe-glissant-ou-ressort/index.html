@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixe, glissant… ou ressort ? · Ouvrages d&#x27;art en pratique</title>
+<meta name="description" content="Un appui est un ressort. Une seule formule dit quand sa raideur compte, avec les ordres de grandeur réels, l&#x27;effet de la température et neuf modèles SOFiSTiK.">
+<meta name="author" content="Abderrahmen OMRI">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ouvrages d&#x27;art en pratique">
+<meta property="og:title" content="Fixe, glissant… ou ressort ?">
+<meta property="og:description" content="Un appui est un ressort. Une seule formule dit quand sa raideur compte, avec les ordres de grandeur réels, l&#x27;effet de la température et neuf modèles SOFiSTiK.">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://ouvrages-art-en-pratique.github.io/articles/fixe-glissant-ou-ressort/">
+<meta property="og:url" content="https://ouvrages-art-en-pratique.github.io/articles/fixe-glissant-ou-ressort/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fixe, glissant… ou ressort ?", "description": "Un appui est un ressort. Une seule formule dit quand sa raideur compte, avec les ordres de grandeur réels, l'effet de la température et neuf modèles SOFiSTiK.", "inLanguage": "fr", "author": {"@type": "Person", "name": "Abderrahmen OMRI"}, "datePublished": "2026-12-28"}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="../../" aria-label="Ouvrages d'art en pratique, accueil">
+      <svg viewBox="0 0 62 30" aria-hidden="true"><rect x="6" y="6" width="50" height="7" style="fill:var(--bleu);fill-opacity:0.14;stroke:var(--noir);stroke-width:2"/><path d="M10 13 l-6 10 h12 z M52 13 l-6 10 h12 z" style="fill:none;stroke:var(--bleu);stroke-width:2;stroke-linejoin:round"/><path d="M3 23 h14" style="stroke:var(--bleu);stroke-width:3"/><path d="M45 27 h14" style="stroke:var(--bleu);stroke-width:2"/></svg>
+      <span class="brand-name">Ouvrages d'art en pratique</span>
+    </a>
+    <div class="search" role="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Chercher : ressort, SPRI, Timoshenko…" aria-label="Chercher dans le site" aria-controls="resultats">
+      <ul class="results" id="resultats" hidden></ul>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Rubriques du site">
+    <a href="../../">Accueil</a>
+    <a href="../../articles/" aria-current="page">Articles</a>
+    <a href="../../formulaire/">Formulaire</a>
+    <a href="../../codes/">Codes Teddy</a>
+    <a href="../../themes/">Thèmes</a>
+    <a href="../../references/">Références</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+
+<main>
+<section class="view article">
+  <div class="head">
+    <p class="eyebrow">Article · Ponts et ouvrages d&#x27;art · Éléments finis · SOFiSTiK en pratique</p>
+    <h1>Fixe, glissant… ou ressort ?</h1>
+    <p class="lead">Un appui est un ressort. Une seule formule dit quand sa raideur compte, avec les ordres de grandeur réels, l&#x27;effet de la température et neuf modèles SOFiSTiK.</p>
+  </div>
+  <div class="article-grid">
+    <div class="prose">
+<p>Dans l’édition 2, deux appareils d’appui fixes posés sous une poutre divisaient le moment en travée par deux. Avec un appui glissant, l’effet disparaissait.</p>
+<p>Plusieurs d’entre vous l’ont fait remarquer en commentaire, et ils ont raison : un vrai appui n’est ni l’un ni l’autre. Un appareil en élastomère se déforme. Une pile fléchit. Une fondation tourne. Entre « fixe » et « glissant », il y a une raideur.</p>
+<p>Cette édition répond à trois questions : combien vaut cette raideur, à partir de quand elle compte, et comment la mettre dans le modèle.</p>
+<h2 id="e3-une-seule-formule">Une seule formule</h2>
+<p>Même poutre que la dernière fois : 20 m, section 0,50 × 1,00 m, béton C30/37, chargée à 10 kN/m. Les appareils d’appui sont à leur vraie place, 50 cm sous l’axe. Cette fois, chacun est un ressort horizontal de raideur K.</p>
+<figure><div class="plate"><img src="../../img/ed3-schema.webp" width="1400" height="788" loading="lazy" alt="Poutre de 20 m posée sur deux appareils d&#x27;appui reliés au sol par des ressorts horizontaux de raideur K."></div><figcaption>La même poutre, posée sur deux ressorts horizontaux. Fixe et glissant sont les deux bouts de l’échelle.</figcaption></figure>
+<p>Quand la poutre fléchit, ses appuis veulent s’écarter de 2 e θ = 2,44 mm (édition 2). Trois choses reprennent cet écartement : la poutre qui se comprime, la poutre qui fléchit sous le moment H × e, et maintenant les deux ressorts, qui cèdent chacun de H / K.</p>
+<p class="formule">H L / EA + H e² L / EI + 2 H / K = 2 e θ</p>
+<p>On regroupe les deux premiers termes dans une seule raideur :</p>
+<p class="formule">K₀ = 2 / (L / EA + e² L / EI) = 410 000 kN/m</p>
+<p>Et la poussée s’écrit :</p>
+<p class="formule"><strong>H = H∞ × K / (K + K₀)</strong></p>
+<p>H∞ = 500 kN est la poussée avec deux appuis fixes. K₀ est la raideur de la poutre vue depuis ses appuis. Tout se joue dans le rapport K / K₀ :</p>
+<ul>
+<li><strong>K = K₀ / 100</strong> : 1 % de la poussée. L’appui se comporte comme un appui glissant.</li>
+<li><strong>K = K₀</strong> : 50 %.</li>
+<li><strong>K = 100 K₀</strong> : 99 %. L’appui se comporte comme un appui fixe.</li>
+</ul>
+<p>Entre les deux, il y a quatre ordres de grandeur où la raideur change le résultat.</p>
+<p>Un appui n’est donc pas raide ou souple dans l’absolu. Il l’est par rapport à la structure qu’il retient.</p>
+<h2 id="e3-combien-vaut-k">Combien vaut K ?</h2>
+<p><strong>Un appareil en élastomère fretté.</strong> Sa raideur horizontale vaut G × a × b / Tq : le module de cisaillement, multiplié par la surface en plan, divisé par l’épaisseur d’élastomère (guide Sétra de 2007, d’après la NF EN 1337-3). Pour un appareil de 150 × 200 mm, 20 mm d’élastomère et G = 0,9 MPa, on trouve K = 1 350 kN/m. C’est 300 fois moins que K₀. Pour un effort rapide comme le freinage, le même guide double le module, donc la raideur : la raideur d’un appui dépend aussi de la charge.</p>
+<p><strong>Un appareil fixe.</strong> Il ne glisse pas, mais il transmet l’effort à ce qui le porte. Sa raideur est donc celle de l’appui. Pour une pile circulaire de 1,00 m de diamètre et de 6 m de haut, encastrée en pied : 3EI / h³ ≈ 22 000 kN/m. Pour un voile de 3,00 × 0,80 m et de 5 m de haut, dans son sens fort : environ 1,4 × 10⁶ kN/m en flexion seule.</p>
+<p><strong>Plusieurs éléments en série.</strong> Appareil, fût, fondation : les souplesses s’additionnent, et c’est le plus souple qui commande. Le guide Sétra procède ainsi (§ 4.4) pour répartir les efforts horizontaux entre les appuis d’un tablier.</p>
+<p>Sur notre poutre, cela donne :</p>
+<ul>
+<li><strong>Élastomère, K = 1 350 kN/m</strong> : H = 1,6 kN (0,3 %), moment en travée 499 kN·m</li>
+<li><strong>Appareil fixe sur la pile, K = 22 000 kN/m</strong> : H = 26 kN (5 %), 487 kN·m</li>
+<li><strong>K = K₀ = 410 000 kN/m</strong> : H = 250 kN (50 %), 375 kN·m</li>
+<li><strong>Appareil fixe sur le voile, K = 1,4 × 10⁶ kN/m</strong> : H = 388 kN (78 %), 306 kN·m</li>
+<li><strong>Appui « fixe » du modèle, K infini</strong> : H = 500 kN (100 %), 250 kN·m</li>
+</ul>
+<p>Le même appareil fixe donne 26 kN ou 388 kN selon ce qu’il y a dessous. Le « fixe » du modèle, lui, donne toujours 500 kN.</p>
+<figure><div class="plate"><img src="../../img/ed3-courbe.webp" width="1400" height="788" loading="lazy" alt="Courbe de la poussée H rapportée à H∞ en fonction de la raideur K : de 0 % pour un appui souple à 100 % pour un appui fixe, 50 % à K₀ = 410 000 kN/m."></div><figcaption>Poussée H rapportée à sa valeur avec deux appuis fixes, en fonction de la raideur K de chaque appui. Courbe : calcul à la main. Points : SOFiSTiK 2027.</figcaption></figure>
+<h2 id="e3-et-sous-température">Et sous température ?</h2>
+<p>La charge répartie n’est pas le cas le plus sévère. Chauffons la poutre de 30 °C : elle veut s’allonger de α ΔT L = 6 mm. Le raisonnement est le même, avec le même K₀ :</p>
+<p class="formule">H = (α ΔT L / 2) × K₀ × K / (K + K₀)</p>
+<ul>
+<li><strong>Deux appuis fixes</strong> : H = 1 231 kN de compression, et un moment de −616 kN·m sur toute la longueur. C’est douze fois la réaction verticale sous la charge répartie (100 kN).</li>
+<li><strong>Deux appareils en élastomère</strong> : H = 4 kN. Chaque appareil se déforme de 3 mm, soit 15 % de son épaisseur d’élastomère.</li>
+</ul>
+<p>Le guide AFGC le dit à sa façon (partie 1, § A.4) : il faut supprimer tous les mouvements de corps rigide, mais n’en bloquer aucun deux fois, sinon des déformations inattendues apparaissent. Deux appuis fixes dans la même direction sur une même poutre, c’est exactement cela.</p>
+<p>Voilà pourquoi un tablier n’a qu’un point fixe, ou repose sur des appareils souples : sa longueur doit pouvoir varier. Et voilà pourquoi deux appuis déclarés fixes « par simplicité » fabriquent des efforts qui n’existent pas.</p>
+<h2 id="e3-le-même-calcul-dans-sofistik">Le même calcul dans SOFiSTiK</h2>
+<p>Un appui élastique se définit avec SPRI, dans SOFiMSHA : un nœud, une direction, une raideur.</p>
+<pre class="teddy"><code><span class="l"><span class="c-k">SPRI</span> <span class="c-p">NO</span> 111 <span class="c-p">NA</span> 111 <span class="c-p">DX</span> 1 <span class="c-p">CP</span> 1350   <span class="c-g">$ ressort horizontal vers le sol</span></span></code></pre>
+<p>Trois points de la notice (SOFiMSHA 2027, § 3.20) :</p>
+<ul>
+<li><strong>Un nœud ou deux.</strong> Sans second nœud (NE), le ressort est un appui : il relie le nœud au sol. Avec NE, il relie deux nœuds, par exemple la tête de pile et le dessous du tablier.</li>
+<li><strong>Trois raideurs.</strong> CP agit dans la direction donnée par DX, DY, DZ. CT agit dans tout le plan perpendiculaire. CM agit en rotation.</li>
+<li><strong>Un piège.</strong> Entre deux nœuds éloignés, un ressort sans raideur transversale peut fausser l’équilibre des moments. La notice le signale. Deux nœuds superposés et une direction donnée explicitement évitent le problème.</li>
+</ul>
+<p>Le fichier contient neuf modèles. Les six premiers sortent d’une boucle LOOP sur un tableau de six raideurs, de 1 350 à 10⁷ kN/m. Il y a deux cas de charge : q = 10 kN/m et ΔT = +30 K.</p>
+<figure><div class="plate"><img src="../../img/ed3-my.webp" width="1316" height="909" loading="lazy" alt="Diagrammes du moment My des neuf modèles sous q = 10 kN/m dans SOFiSTiK 2027."></div><figcaption>Moment My sous q = 10 kN/m dans SOFiSTiK 2027. De gauche à droite, l’appui se raidit : le diagramme se décale et les moments négatifs apparaissent aux extrémités.</figcaption></figure>
+<p>Poussée H, à la main puis dans SOFiSTiK, pour chaque raideur :</p>
+<ul>
+<li><strong>K = 1 350 kN/m</strong> : 1,6 et 1,6 kN sous q ; 4,0 et 4,0 kN sous ΔT</li>
+<li><strong>K = 10⁴</strong> : 11,9 et 11,9 kN ; 29,3 et 29,3 kN</li>
+<li><strong>K = 10⁵</strong> : 98,0 et 98,0 kN ; 241,2 et 241,2 kN</li>
+<li><strong>K = 4,1 × 10⁵ (≈ K₀)</strong> : 249,9 et 249,9 kN ; 615,3 et 615,3 kN</li>
+<li><strong>K = 10⁶</strong> : 354,5 et 354,5 kN ; 873,0 et 873,0 kN</li>
+<li><strong>K = 10⁷</strong> : 480,3 et 480,3 kN ; 1 182,8 et 1 182,8 kN</li>
+</ul>
+<p>Sur les neuf modèles et les deux cas de charge, les dix-huit poussées coïncident à la précision de la sortie (0,1 kN). Les moments en travée aussi, au centième de kN·m.</p>
+<figure><div class="plate"><img src="../../img/ed3-n.webp" width="1316" height="909" loading="lazy" alt="Diagrammes de l&#x27;effort normal des neuf modèles sous +30 K dans SOFiSTiK 2027."></div><figcaption>Effort normal sous +30 K. Presque rien sur élastomère (à gauche), 1 231 kN de compression avec deux appuis fixes.</figcaption></figure>
+<h2 id="e3-infiniment-rigide-trois-liaisons-trois-résultats">« Infiniment rigide » : trois liaisons, trois résultats</h2>
+<p>Reste la liaison entre l’about de la poutre et son appareil, 50 cm plus bas. Dans l’édition 2, c’était une barre très raide.</p>
+<p>Le guide AFGC (§ C.6.6) rappelle qu’un élément « rigide » est tantôt une relation cinématique entre deux nœuds, tantôt une barre fictive de très grande raideur. Il conseille de définir soi-même cette raideur et de tester son influence. C’est ce que font les modèles 7 à 9, avec deux appuis fixes :</p>
+<ul>
+<li><strong>Modèle 7, liaison cinématique (NODE … FIX KF)</strong> : H = 500,0 kN. C’est la valeur exacte.</li>
+<li><strong>Modèle 8, barre de 3,00 × 3,00 m</strong> : H = 499,0 kN.</li>
+<li><strong>Modèle 9, barre de 0,50 × 0,50 m</strong> : H = 426,6 kN, soit 15 % de moins.</li>
+</ul>
+<p>La même formule l’explique : une barre de liaison est un ressort en série. Celle de 3 × 3 m a une raideur de 2 × 10⁸ kN/m, environ 500 fois K₀ : l’écart est de 0,2 %. Celle de 0,50 × 0,50 m ne vaut que 2,4 × 10⁶ kN/m, six fois K₀ : elle est trop souple pour être appelée rigide. À la main, on trouve 499,0 et 426,6 kN, comme dans SOFiSTiK.</p>
+<p>La liaison cinématique n’ajoute aucune raideur : elle relie les degrés de liberté par une équation. Elle a une limite, signalée par la notice (SOFiMSHA, § 3.10) : ces relations linéaires ne conviennent pas à un calcul géométriquement non linéaire.</p>
+<p>Et pourquoi ne pas mettre une raideur de 10¹⁵ ? Le guide prévient : de grands écarts de rigidité dans la matrice peuvent poser des problèmes numériques, sans toujours donner de message d’erreur. La formule donne la bonne mesure : 100 à 1 000 fois K₀ suffisent.</p>
+<h2 id="e3-trois-contrôles-à-faire-sur-vos-appuis">Trois contrôles à faire sur vos appuis</h2>
+<ul>
+<li><strong>La stabilité dans les six directions.</strong> Le guide la demande (§ C.5.1) même si la charge n’agit que dans une direction. Ici, chaque nœud d’appui est bloqué en Y et en rotation autour de X et de Z, uniquement pour tenir la poutre hors de son plan.</li>
+<li><strong>Des réactions nulles dans ces blocages.</strong> C’est la vérification que demande le guide. Dans la sortie d’ASE, les colonnes P-Y, M-X et M-Z sont vides : ces blocages ne reprennent aucun effort. Une valeur non nulle signalerait un appui qui travaille sans qu’on l’ait voulu.</li>
+<li><strong>Les cas limites.</strong> Le guide recommande (§ C.6.1) de vérifier chaque liaison avec des cas de charge simples. Un K très petit doit redonner l’appui glissant, un K très grand l’appui fixe. La courbe le montre. La somme des réactions verticales vaut 1 800 kN, soit neuf poutres de 200 kN.</li>
+</ul>
+<h2 id="e3-le-code-de-lédition">Le code de l’édition</h2>
+<p>Le fichier fait 79 lignes pour neuf modèles et deux cas de charge. Ci-dessous, le cœur de la boucle. <a href="../../codes/#code-ed3">Voir le fichier complet, coloré et prêt à copier</a>.</p>
+<pre class="teddy"><code><span class="l"><span class="c-k">LET</span><span class="c-m">#K</span> 1350,1E4,1E5,4.1E5,1E6,1E7     <span class="c-g">$ six raideurs [kN/m]</span></span><span class="l"><span class="c-k">LOOP</span><span class="c-m">#I</span> K                             <span class="c-g">$ une poutre par raideur</span></span><span class="l">  <span class="c-k">LET</span><span class="c-m">#M</span> <span class="c-m">#I</span>+1</span><span class="l">  <span class="c-k">NODE</span> <span class="c-p">NO</span> 100*<span class="c-m">#M</span>+11 <span class="c-p">X</span> 0 <span class="c-p">Y</span> 5*<span class="c-m">#I</span> <span class="c-p">Z</span> 0.5 <span class="c-p">FIX</span> PYPZMXMZ</span><span class="l">  <span class="c-k">NODE</span> <span class="c-p">NO</span> 100*<span class="c-m">#M</span>+1 <span class="c-p">FIX</span> KF <span class="c-p">NR1</span> 100*<span class="c-m">#M</span>+11</span><span class="l">  <span class="c-k">SPRI</span> <span class="c-p">NO</span> 100*<span class="c-m">#M</span>+11 <span class="c-p">NA</span> 100*<span class="c-m">#M</span>+11 <span class="c-p">DX</span> 1 <span class="c-p">CP</span> <span class="c-m">#K</span>(<span class="c-m">#I</span>)</span><span class="l"><span class="c-k">ENDLOOP</span></span></code></pre>
+<p>(Extrait, côté gauche seulement. Le nœud d’appareil est libre en X et retenu par le ressort. L’about de la poutre lui est lié rigidement par FIX KF.)</p>
+<h2 id="e3-ce-que-dit-le-guide-afgc-sur-les-appareils-dappui">Ce que dit le guide AFGC sur les appareils d’appui</h2>
+<p>Le § C.5.3 de la partie 2 tient en quatre idées :</p>
+<ul>
+<li><strong>Deux façons de les modéliser.</strong> Comme un appui, avec ses degrés de liberté et sa souplesse : on lit alors des réactions. Ou comme un élément entre le tablier et la pile : pièce de liaison, ressort, « poutre de cisaillement », ou barre en flexion calée sur la raideur de l’appareil.</li>
+<li><strong>Toujours à leur position réelle.</strong> C’était l’édition 2.</li>
+<li><strong>Un comportement conforme à la série NF EN 1337</strong>, sans moment parasite dans le tablier ni dans la pile, hormis celui dû à l’épaisseur de l’appareil.</li>
+<li><strong>Une source possible de non-linéarité.</strong> Un appareil glissant peut imposer un calcul non linéaire.</li>
+</ul>
+<p>Notre cas d’école suit la première façon. Il laisse de côté la raideur verticale et la raideur en rotation de l’appareil, le frottement des appareils glissants et la raideur du sol.</p>
+<h2 id="e3-à-retenir">À retenir</h2>
+<ul>
+<li><strong>Un appui est un ressort.</strong> « Fixe » et « glissant » sont deux cas limites, à justifier.</li>
+<li><strong>Comparez K à la raideur de la structure, K₀.</strong> En dessous de K₀ / 100, l’appui glisse. Au-dessus de 100 K₀, il est fixe. Entre les deux, il faut la vraie valeur.</li>
+<li><strong>Un appareil fixe n’est jamais plus raide que ce qui le porte.</strong> Appareil, pile et fondation sont en série.</li>
+<li><strong>Testez la température.</strong> C’est elle qui révèle les appuis trop raides : 1 231 kN contre 4 kN sur notre poutre.</li>
+<li><strong>Méfiez-vous du mot « rigide ».</strong> Une barre de liaison est un ressort comme un autre. Préférez une liaison cinématique, ou vérifiez sa raideur.</li>
+</ul>
+<p class="suite"><strong>Dans la prochaine édition :</strong> la précontrainte dans le modèle. Ce que le logiciel fait d’un câble, et comment le retrouver à la main.</p>
+<p class="refs">Références : AFGC, Modélisations et calculs aux éléments finis dans le domaine du génie civil – Bilan du groupe de travail 2016-2019, partie 1, § A.4 ; partie 2, § C.5.1, § C.5.3, § C.6.1 et § C.6.6. Sétra, Appareils d’appui en élastomère fretté, guide technique, juillet 2007, § 3.2, § 3.3 et § 4.4. Notices SOFiSTiK 2027 : SOFiMSHA (NODE, SPRI) et CADINP (LOOP). Calcul : SOFiSTiK 2027 (AQUA, SOFiMSHA, SOFiLOAD, ASE).</p>
+
+    </div>
+    <aside class="cartouche" aria-label="Fiche de l'article">
+      <div><span class="k">Édition</span><span class="v big">03</span></div>
+      <div><span class="k">Statut</span><span class="v statut ">Publié</span></div>
+      <div class="wide"><span class="k">Thème</span><span class="v">Appuis, liaisons et ressorts</span></div>
+      <div class="wide"><span class="k">Guide AFGC</span><span class="v">Partie 1, § A.4 · partie 2, § C.5.1, § C.5.3, § C.6.1 et § C.6.6</span></div>
+      <div><span class="k">Logiciel</span><span class="v">SOFiSTiK 2027</span></div>
+      <div><span class="k">Calcul du</span><span class="v">26 décembre 2026</span></div>
+      <div class="wide"><span class="k">Modules</span><span class="v">AQUA, SOFiMSHA, SOFiLOAD, ASE</span></div>
+      <div class="wide"><span class="k">Publication</span><span class="v">28 décembre 2026, sur ce site (à paraître dans la newsletter LinkedIn)</span></div>
+      <div class="wide"><span class="k">Vérification</span><span class="v">Dix-huit poussées comparées, main et SOFiSTiK : écart maximal de 0,05 kN.</span></div>
+    </aside>
+    <aside class="liens" aria-label="Pour aller plus loin">
+      <h3>Fiches liées</h3>
+      <ul><li><a href="../../formulaire/#fiche-m-05">M-05 · Raideur de la structure vue depuis ses appuis</a></li><li><a href="../../formulaire/#fiche-m-06">M-06 · Poussée sous une variation uniforme de température</a></li><li><a href="../../formulaire/#fiche-m-07">M-07 · Une barre de liaison est un ressort en série</a></li><li><a href="../../formulaire/#fiche-oa-01">OA-01 · Raideur horizontale d&#x27;un appareil d&#x27;appui en élastomère fretté</a></li><li><a href="../../formulaire/#fiche-oa-02">OA-02 · Raideur en tête d&#x27;une pile encastrée en pied</a></li><li><a href="../../formulaire/#fiche-oa-03">OA-03 · Appareil, fût et fondation : des souplesses en série</a></li><li><a href="../../formulaire/#fiche-ef-03">EF-03 · Trois contrôles sur les appuis d&#x27;un modèle</a></li><li><a href="../../formulaire/#fiche-sof-01">SOF-01 · SPRI : un appui élastique dans SOFiMSHA</a></li><li><a href="../../formulaire/#fiche-sof-02">SOF-02 · NODE … FIX KF : une liaison cinématique</a></li><li><a href="../../formulaire/#fiche-sof-03">SOF-03 · LOOP sur un tableau de valeurs</a></li><li><a href="../../formulaire/#fiche-sof-04">SOF-04 · Charge répartie et température sur des poutres</a></li></ul>
+      <h3>Code</h3>
+      <p><a href="../../codes/#code-ed3">Fichier Teddy de l’édition</a></p>
+    </aside>
+  </div>
+  <div class="pager"><a href="../../articles/ou-sont-vos-appuis/">← Édition 2 : Où sont vraiment vos appuis ?</a><a href="../../articles/">Tous les articles</a></div>
+</section>
+</main>
+
+<footer class="pied"><div>
+  <span>Ouvrages d'art en pratique · site pédagogique indépendant, sans lien avec SOFiSTiK AG ni avec l'AFGC.</span>
+  <span>Les exemples sont des cas d'école. Ils ne remplacent ni les normes ni une étude.</span>
+</div></footer>
+<script src="../../js/site.js"></script>
+</body>
+</html>
