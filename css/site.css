@@ -1,0 +1,235 @@
+/* Ouvrages d'art en pratique — feuille de style du site
+   Plan : trois couleurs seulement. Fond blanc, texte noir, un seul bleu pour les liens et les repères.
+   Un seul thème, clair : le fond reste blanc quel que soit le réglage de l'appareil.
+   Titres en Barlow Semi Condensed, texte en IBM Plex Sans, code en IBM Plex Mono.
+   Mise en page : une colonne de lecture de 68 caractères, cartouche de plan pour chaque article. */
+
+:root {
+  --blanc: #FFFFFF;
+  --noir: #111111;
+  --gris: #5C5C5C;      /* noir éclairci, pour le texte secondaire */
+  --trait: #D4D4D4;     /* noir très éclairci, pour les filets */
+  --bleu: #1556B0;
+  --bleu-pale: #EEF3FB; /* bleu très éclairci, pour les formules et les survols */
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 9rem; }
+body {
+  margin: 0; background: var(--blanc); color: var(--noir);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+}
+a { color: var(--bleu); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--noir); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 700; letter-spacing: -0.005em; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+
+/* ---------- En-tête ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20; background: var(--blanc);
+  border-bottom: 1px solid var(--trait);
+}
+.top-row {
+  max-width: 72rem; margin: 0 auto; padding: 0.7rem 1rem 0.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--noir); }
+.brand svg { width: 3.1rem; height: 1.5rem; flex: none; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1; }
+.search { position: relative; flex: 1 1 14rem; min-width: 0; max-width: 26rem; margin-left: auto; }
+.search input {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--noir); background: var(--blanc);
+  border: 1px solid var(--trait); border-radius: 4px; padding: 0.45rem 0.7rem;
+}
+.search input::placeholder { color: var(--gris); }
+.results {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--blanc);
+  border: 1px solid var(--trait); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  max-height: 70vh; overflow-y: auto; margin: 0; padding: 0.3rem; list-style: none;
+}
+.results li a { display: block; padding: 0.5rem 0.6rem; border-radius: 3px; text-decoration: none; color: var(--noir); }
+.results li a:hover, .results li a:focus-visible { background: var(--bleu-pale); }
+.results .r-kind { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gris); }
+.results .r-title { display: block; font-weight: 600; color: var(--noir); }
+.results .r-snip { display: block; font-size: 0.9rem; color: var(--gris); }
+.results mark { background: none; color: var(--bleu); font-weight: 600; }
+.results .r-none { padding: 0.6rem; color: var(--gris); }
+.nav {
+  max-width: 72rem; margin: 0 auto; padding: 0 1rem; display: flex; gap: 0.2rem;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  flex: none; font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; letter-spacing: 0.01em;
+  color: var(--gris); text-decoration: none; padding: 0.4rem 0.7rem 0.5rem; border-bottom: 3px solid transparent;
+}
+.nav a:hover { color: var(--noir); }
+.nav a[aria-current="page"] { color: var(--noir); border-bottom-color: var(--bleu); }
+
+/* ---------- Gabarit ---------- */
+main { max-width: 72rem; margin: 0 auto; padding: 1.6rem 1rem 3rem; }
+.view { display: flex; flex-direction: column; gap: 1.6rem; }
+.lead { font-size: 1.2rem; line-height: 1.5; max-width: 40rem; color: var(--noir); }
+.muted { color: var(--gris); }
+.eyebrow { font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+.head { display: flex; flex-direction: column; gap: 0.6rem; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--trait); padding-bottom: 0.4rem; }
+.section-title a { font-size: 0.95rem; white-space: nowrap; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+
+/* ---------- Preuves : main, logiciel, documentation ---------- */
+.preuves { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.preuve { display: grid; grid-template-columns: 8.2rem 1fr; gap: 0.6rem; align-items: baseline; font-size: 0.95rem; }
+.tag {
+  display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 0.05rem 0.45rem; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; justify-self: start;
+}
+.tag.main { color: var(--noir); }
+.tag.test { color: var(--bleu); }
+.tag.doc { color: var(--noir); border-style: dashed; }
+.tag.hyp { color: var(--gris); font-style: italic; }
+.legende { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; }
+.legende > div { background: var(--blanc); border: 1px solid var(--trait); border-top: 3px solid currentColor; padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.legende > div p { color: var(--noir); font-size: 0.97rem; }
+.legende > div { color: var(--bleu); }
+.legende strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--noir); }
+
+/* ---------- Cartes d'articles ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.card {
+  background: var(--blanc); border: 1px solid var(--trait); display: flex; flex-direction: column; min-width: 0;
+  text-decoration: none; color: var(--noir);
+}
+.card:hover { border-color: var(--bleu); }
+.card .picto { background: var(--blanc); border-bottom: 1px solid var(--trait); padding: 0.9rem 1rem; }
+.card .picto svg { display: block; width: 100%; height: auto; }
+.card .body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.card h3 { font-size: 1.3rem; }
+.card p { font-size: 0.97rem; color: var(--gris); }
+.card .meta { margin-top: auto; padding-top: 0.4rem; font-size: 0.85rem; color: var(--gris); display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+.statut { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.8rem; }
+.statut { color: var(--bleu); }
+.statut.brouillon { color: var(--noir); }
+.rubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.rub { background: var(--blanc); border: 1px solid var(--trait); border-left: 4px solid var(--bleu); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.rub ul { margin: 0; padding-left: 1.1rem; font-size: 0.97rem; }
+.rub li + li { margin-top: 0.2rem; }
+.rub .prevu { color: var(--gris); }
+.rub .prevu::after { content: " · prévu"; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.rub h4 { margin: 0.4rem 0 0; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); font-weight: 600; }
+
+/* ---------- Article ---------- */
+.article-grid { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.4rem 2.2rem; align-items: start; }
+.article-grid .prose { grid-column: 1; grid-row: 1 / span 2; }
+.article-grid .cartouche { grid-column: 2; grid-row: 1; }
+.article-grid .liens { grid-column: 2; grid-row: 2; }
+.cartouche { border: 1.5px solid var(--noir); background: var(--blanc); display: grid; grid-template-columns: 1fr 1fr; font-size: 0.93rem; min-width: 0; }
+.cartouche > div { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--trait); min-width: 0; }
+.cartouche > div:nth-child(odd) { border-right: 1px solid var(--trait); }
+.cartouche > div.wide { grid-column: 1 / -1; border-right: 0; }
+.cartouche > div:last-child { border-bottom: 0; }
+.cartouche .k { display: block; font-family: var(--font-display); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gris); }
+.cartouche .v { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.cartouche .v.big { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--noir); line-height: 1; }
+.cartouche .v.statut { font-size: 0.95rem; }
+.liens { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; font-size: 0.95rem; }
+.liens h3 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); border-bottom: 1px solid var(--trait); padding-bottom: 0.3rem; margin-top: 0.5rem; }
+.liens ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.prose { display: flex; flex-direction: column; gap: 1.05rem; min-width: 0; }
+.prose h2 { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--trait); }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.prose strong { font-weight: 600; }
+.prose .formule {
+  font-family: var(--font-mono); font-size: 1rem; background: var(--bleu-pale); border-left: 3px solid var(--bleu);
+  padding: 0.6rem 0.9rem; overflow-wrap: anywhere;
+}
+.prose .formule strong { font-weight: 600; color: var(--noir); }
+.prose .refs { font-size: 0.92rem; color: var(--gris); border-top: 1px solid var(--trait); padding-top: 0.9rem; }
+.prose .suite { background: var(--bleu-pale); padding: 0.8rem 1rem; }
+figure { margin: 0.3rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure .plate { background: var(--blanc); border: 1px solid var(--trait); padding: 0.4rem; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: 0.92rem; color: var(--gris); font-style: italic; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--trait); white-space: nowrap; }
+th { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gris); font-weight: 600; }
+td:first-child, th:first-child { white-space: normal; min-width: 11rem; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; border-top: 1px solid var(--trait); padding-top: 1rem; }
+
+/* ---------- Code Teddy : fond blanc, commandes et variables en bleu, commentaires en gris ---------- */
+.teddy {
+  margin: 0; background: var(--blanc); color: var(--noir); font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.55;
+  padding: 0.8rem 0; overflow-x: auto; border: 1px solid var(--trait); border-radius: 3px; counter-reset: ligne; tab-size: 2;
+}
+.teddy code { font: inherit; display: block; min-width: max-content; }
+.teddy .l { display: block; padding: 0 1rem 0 0; }
+.teddy.num .l::before {
+  counter-increment: ligne; content: counter(ligne); display: inline-block; width: 2.6rem; margin-right: 0.9rem;
+  text-align: right; color: var(--gris); user-select: none;
+}
+.teddy:not(.num) .l { padding-left: 1rem; }
+.c-g { color: var(--gris); font-style: italic; }
+.c-k, .c-r { color: var(--bleu); font-weight: 500; }
+.c-m { color: var(--bleu); }
+.c-p, .c-s, .c-u { color: var(--noir); }
+.codefile { background: var(--blanc); border: 1px solid var(--trait); display: flex; flex-direction: column; min-width: 0; }
+.codefile header { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.codefile .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.5rem 1rem; border-top: 1px solid var(--trait); color: var(--gris); font-family: var(--font-mono); font-size: 0.85rem; }
+.codefile .teddy { border-width: 1px 0 0; border-radius: 0; max-height: 34rem; overflow: auto; }
+.btn {
+  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; cursor: pointer;
+  color: var(--bleu); background: var(--blanc); border: 1.5px solid var(--bleu); border-radius: 3px; padding: 0.3rem 0.8rem;
+}
+.btn:hover { background: var(--bleu-pale); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; cursor: pointer; color: var(--gris); background: var(--blanc); border: 1px solid var(--trait); border-radius: 999px; padding: 0.25rem 0.85rem; }
+.chip[aria-pressed="true"] { color: var(--blanc); background: var(--bleu); border-color: var(--bleu); }
+
+/* ---------- Formulaire ---------- */
+.fiches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; align-items: start; }
+.fiche { background: var(--blanc); border: 1px solid var(--trait); padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.fiche.cible { border-color: var(--bleu); box-shadow: 0 0 0 2px var(--bleu); }
+.fiche .f-head { display: flex; flex-direction: column; gap: 0.15rem; }
+.fiche .f-num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--gris); }
+.fiche .formule { font-family: var(--font-mono); font-size: 0.98rem; background: var(--bleu-pale); border-left: 3px solid var(--bleu); padding: 0.55rem 0.8rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.fiche .formule span { padding-left: 1.2em; text-indent: -1.2em; overflow-wrap: anywhere; }
+.fiche .teddy { font-size: 0.82rem; }
+.fiche p, .fiche li { font-size: 0.97rem; }
+.fiche .pts { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.fiche .ex { border-top: 1px dashed var(--trait); padding-top: 0.6rem; }
+.fiche .ex b, .fiche .lbl { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gris); display: block; }
+.fiche .src { font-size: 0.9rem; }
+
+/* ---------- Références, à propos, pied ---------- */
+.reflist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.ref { background: var(--blanc); border: 1px solid var(--trait); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.ref ul { margin: 0; padding-left: 1.15rem; font-size: 0.97rem; }
+.texte { max-width: 42rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.texte ul { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.note { background: var(--bleu-pale); border-left: 3px solid var(--bleu); padding: 0.8rem 1rem; max-width: 42rem; }
+footer.pied { border-top: 1px solid var(--trait); }
+footer.pied div { max-width: 72rem; margin: 0 auto; padding: 1.2rem 1rem 2rem; font-size: 0.9rem; color: var(--gris); display: flex; flex-direction: column; gap: 0.35rem; }
+
+@media (max-width: 60rem) {
+  .article-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1.2rem; }
+  .article-grid .prose, .article-grid .cartouche, .article-grid .liens { grid-column: 1; grid-row: auto; }
+  .article-grid .cartouche { order: -1; }
+}
+@media (max-width: 30rem) {
+  body { font-size: 1rem; }
+  .brand-name { font-size: 1.15rem; }
+  .preuve { grid-template-columns: 1fr; gap: 0.15rem; }
+  .teddy { font-size: 0.78rem; }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que fait vraiment le logiciel quand on clique sur « Calculer » ? · Ouvrages d&#x27;art en pratique</title>
+<meta name="description" content="Les quatre étapes d&#x27;un calcul aux éléments finis, refaites à la main sur une poutre continue, puis dans SOFiSTiK. Et pourquoi le logiciel trouve 124,1 kN·m là où la main donne 125.">
+<meta name="author" content="Abderrahmen OMRI">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ouvrages d&#x27;art en pratique">
+<meta property="og:title" content="Que fait vraiment le logiciel quand on clique sur « Calculer » ?">
+<meta property="og:description" content="Les quatre étapes d&#x27;un calcul aux éléments finis, refaites à la main sur une poutre continue, puis dans SOFiSTiK. Et pourquoi le logiciel trouve 124,1 kN·m là où la main donne 125.">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://ouvrages-art-en-pratique.github.io/articles/que-fait-le-logiciel/">
+<meta property="og:url" content="https://ouvrages-art-en-pratique.github.io/articles/que-fait-le-logiciel/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Que fait vraiment le logiciel quand on clique sur « Calculer » ?", "description": "Les quatre étapes d'un calcul aux éléments finis, refaites à la main sur une poutre continue, puis dans SOFiSTiK. Et pourquoi le logiciel trouve 124,1 kN·m là où la main donne 125.", "inLanguage": "fr", "author": {"@type": "Person", "name": "Abderrahmen OMRI"}, "datePublished": "2026-12-02"}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="../../" aria-label="Ouvrages d'art en pratique, accueil">
+      <svg viewBox="0 0 62 30" aria-hidden="true"><rect x="6" y="6" width="50" height="7" style="fill:var(--bleu);fill-opacity:0.14;stroke:var(--noir);stroke-width:2"/><path d="M10 13 l-6 10 h12 z M52 13 l-6 10 h12 z" style="fill:none;stroke:var(--bleu);stroke-width:2;stroke-linejoin:round"/><path d="M3 23 h14" style="stroke:var(--bleu);stroke-width:3"/><path d="M45 27 h14" style="stroke:var(--bleu);stroke-width:2"/></svg>
+      <span class="brand-name">Ouvrages d'art en pratique</span>
+    </a>
+    <div class="search" role="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Chercher : ressort, SPRI, Timoshenko…" aria-label="Chercher dans le site" aria-controls="resultats">
+      <ul class="results" id="resultats" hidden></ul>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Rubriques du site">
+    <a href="../../">Accueil</a>
+    <a href="../../articles/" aria-current="page">Articles</a>
+    <a href="../../formulaire/">Formulaire</a>
+    <a href="../../codes/">Codes Teddy</a>
+    <a href="../../themes/">Thèmes</a>
+    <a href="../../references/">Références</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+
+<main>
+<section class="view article">
+  <div class="head">
+    <p class="eyebrow">Article · Éléments finis · Mécanique des structures</p>
+    <h1>Que fait vraiment le logiciel quand on clique sur « Calculer » ?</h1>
+    <p class="lead">Les quatre étapes d&#x27;un calcul aux éléments finis, refaites à la main sur une poutre continue, puis dans SOFiSTiK. Et pourquoi le logiciel trouve 124,1 kN·m là où la main donne 125.</p>
+  </div>
+  <div class="article-grid">
+    <div class="prose">
+<p>Chaque jour, nous lançons des modèles de plusieurs milliers d’éléments. Le logiciel répond en quelques secondes, avec des diagrammes colorés et des tableaux à n’en plus finir. Mais que s’est-il passé entre le clic et le résultat ?</p>
+<p>C’est la première question que pose le guide de l’AFGC sur les éléments finis, fruit du groupe de travail 2016-2019. J’ouvre cette newsletter avec elle, parce que tout le reste en découle : savoir ce que le logiciel calcule, c’est savoir ce qu’il ne calcule pas.</p>
+<h2 id="e1-quatre-étapes-toujours-les-mêmes">Quatre étapes, toujours les mêmes</h2>
+<p>Quel que soit le logiciel, un calcul statique linéaire suit les mêmes quatre étapes :</p>
+<ol type="1">
+<li>Pour chaque élément, le logiciel construit une petite matrice de rigidité et ramène les charges appliquées aux nœuds de l’élément.</li>
+<li>Il assemble toutes ces petites matrices en une seule, celle de la structure, puis y applique les conditions d’appui.</li>
+<li>Il résout un système d’équations de la forme K · q = F. Les seules inconnues sont les déplacements et rotations des nœuds.</li>
+<li>Tout le reste est déduit de ces déplacements, élément par élément : déformations, efforts, contraintes, réactions.</li>
+</ol>
+<p>Autrement dit, le seul résultat « primaire » d’un calcul aux éléments finis, ce sont les déplacements aux nœuds. Les efforts et les contraintes que nous regardons en premier sont des résultats de second rang, obtenus par dérivation.</p>
+<h2 id="e1-un-exemple-qui-tient-sur-une-feuille">Un exemple qui tient sur une feuille</h2>
+<p>Prenons une poutre continue sur trois appuis simples : deux travées de 10 m, une charge répartie de 10 kN/m, une inertie constante. Les déplacements verticaux sont bloqués aux appuis, il ne reste donc que trois inconnues : les rotations aux trois appuis.</p>
+<p><strong>Étape 1 et 2 – la matrice.</strong> Pour un élément de poutre, la rigidité en rotation vaut EI/L × [4 2 ; 2 4]. En assemblant les deux travées, on obtient pour la structure EI/L × [4 2 0 ; 2 8 2 ; 0 2 4]. Le 8 au centre, c’est simplement l’appui intermédiaire qui reçoit la rigidité des deux travées.</p>
+<p><strong>Les charges ramenées aux nœuds.</strong> Ici, un point que beaucoup oublient : la charge répartie n’est pas partagée en parts égales entre les nœuds. Elle est remplacée par les efforts qui produisent le même travail selon l’interpolation de l’élément. Pour une poutre, ce sont les moments d’encastrement parfait, ± qL²/12 = ± 83,3 kN·m.</p>
+<p><strong>Étape 3 – la résolution.</strong> Par symétrie, la rotation sur l’appui central est nulle. En rive, on trouve une rotation de qL³ / (48 EI).</p>
+<p><strong>Étape 4 – les efforts.</strong> Le moment sur l’appui central est la somme du moment d’encastrement et de l’effet des rotations : 83,3 + 41,7 = 125 kN·m, soit qL²/8, la valeur bien connue. On en déduit les réactions : 37,5 kN en rive, 125 kN au centre. Leur somme fait 200 kN, c’est-à-dire exactement la charge totale 2qL. Le moment maximal en travée vaut 70,3 kN·m, à 3,75 m de l’appui de rive.</p>
+<p>Remarquez que EI a disparu des efforts : avec une inertie constante et une poutre supposée infiniment rigide à l’effort tranchant, ils ne dépendent pas de la rigidité. Gardez cette hypothèse en tête, elle va compter dans un instant.</p>
+<h2 id="e1-le-même-calcul-dans-sofistik">Le même calcul dans SOFiSTiK</h2>
+<figure><div class="plate"><img src="../../img/ed1-modele.webp" width="1400" height="859" loading="lazy" alt="Vue 3D du modèle SOFiSTiK : une poutre sur trois appuis."></div><figcaption>Le modèle : deux éléments poutre, trois appuis, et rien d’autre.</figcaption></figure>
+<figure><div class="plate"><img src="../../img/ed1-my.webp" width="1188" height="845" loading="lazy" alt="Diagramme du moment My et réactions d&#x27;appui : −124,11 kN·m sur pile, 70,65 kN·m en travée, réactions de 37,6, 124,8 et 37,6 kN."></div><figcaption>Poutre continue 2 × 10 m, un seul élément par travée : moment My et réactions d’appui sous q = 10 kN/m (SOFiSTiK 2026).</figcaption></figure>
+<p>Le calcul tourne en quelques secondes, avec cinq inconnues seulement. Premier contrôle : la somme des réactions vaut 200 kN, exactement la charge appliquée. Mais le moment sur pile ne vaut pas 125 kN·m.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Calcul à la main</th>
+<th>SOFiSTiK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moment sur pile</td>
+<td>125,0 kN·m</td>
+<td>124,1 kN·m</td>
+</tr>
+<tr>
+<td>Moment maximal en travée</td>
+<td>70,3 kN·m</td>
+<td>70,65 kN·m</td>
+</tr>
+<tr>
+<td>Réaction de rive</td>
+<td>37,5 kN</td>
+<td>37,6 kN</td>
+</tr>
+<tr>
+<td>Réaction sur pile</td>
+<td>125,0 kN</td>
+<td>124,8 kN</td>
+</tr>
+<tr>
+<td>Somme des réactions</td>
+<td>200,0 kN</td>
+<td>200,0 kN</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pourquoi 0,7 % d’écart ? Le calcul à la main suppose une poutre d’Euler-Bernoulli, infiniment rigide à l’effort tranchant. SOFiSTiK, lui, prend en compte la déformation d’effort tranchant (poutre de Timoshenko) dès que la section a une aire de cisaillement. Le paramètre qui compte est φ = 12 EI / (G·Av·L²), ici 0,029 pour une poutre de 1 m de haut sur 10 m de portée. Le moment sur pile devient qL²/8 × 4 / (4 + φ) = 124,1 kN·m : exactement la valeur du logiciel.</p>
+<p>Ce n’est pas une erreur du logiciel, c’est une hypothèse de modélisation différente. Sur une poutre élancée, l’écart est négligeable ; sur une poutre haute, un chevêtre ou une travée courte, il ne l’est plus. Encore faut-il savoir que le logiciel le fait.</p>
+<p>Et pourquoi deux éléments suffisent ? L’élément de poutre reproduit exactement la flexion d’une barre prismatique : la solution aux nœuds ne dépend pas du maillage. Et le diagramme trace pourtant une vraie parabole entre les appuis : connaissant la charge posée sur l’élément, le logiciel ajoute à la solution aux nœuds celle de la poutre chargée entre ses extrémités. Le moment en travée suit d’ailleurs le moment sur pile : 70,65 kN·m au lieu de 70,3. Ce n’est plus le cas pour les plaques, les coques et les volumes : là, le maillage commande directement la qualité du résultat.</p>
+<h2 id="e1-ce-que-ça-change-dans-notre-pratique">Ce que ça change dans notre pratique</h2>
+<ul>
+<li><strong>Les contraintes sont moins précises que les déplacements.</strong> Elles sont obtenues par dérivation, et le guide rappelle qu’elles ne sont pas forcément continues d’un élément à l’autre. Là où l’on lit des contraintes dans une plaque ou une coque, le maillage doit être affiné.</li>
+<li><strong>Une charge locale sur un maillage grossier est déformée.</strong> Puisque les charges sont ramenées aux nœuds selon l’interpolation, un maillage trop lâche sous une charge concentrée change sa répartition.</li>
+<li><strong>Le solveur ne juge rien.</strong> Un appui mal défini ou une rigidité oubliée modifient la matrice K, et le logiciel résout quand même, sans prévenir. Le premier contrôle reste simple : la somme des réactions doit égaler la charge appliquée, et les ordres de grandeur doivent tenir face à un calcul à la main.</li>
+</ul>
+<p>Le logiciel ne réfléchit pas : il résout un système d’équations. Le jugement reste celui de l’ingénieur, et ce jugement commence par savoir ce qui se passe derrière le bouton « Calculer ».</p>
+<p class="suite"><strong>Dans l’édition suivante :</strong> les excentrements et les sections composées. Où passe vraiment l’axe de votre poutre, et pourquoi deux modèles « identiques » peuvent donner des moments différents. <a href="../../articles/ou-sont-vos-appuis/">Lire l’édition 2</a>.</p>
+<p class="refs">Référence : AFGC, Modélisations et calculs aux éléments finis dans le domaine du génie civil – Bilan du groupe de travail 2016-2019, partie 1 chapitre A.1 et partie 2 chapitre A.</p>
+
+    </div>
+    <aside class="cartouche" aria-label="Fiche de l'article">
+      <div><span class="k">Édition</span><span class="v big">01</span></div>
+      <div><span class="k">Statut</span><span class="v statut ">Publié</span></div>
+      <div class="wide"><span class="k">Thème</span><span class="v">Le principe d&#x27;un calcul aux éléments finis</span></div>
+      <div class="wide"><span class="k">Guide AFGC</span><span class="v">Partie 1, § A.1 · partie 2, chapitre A</span></div>
+      <div><span class="k">Logiciel</span><span class="v">SOFiSTiK 2026</span></div>
+      <div><span class="k">Calcul du</span><span class="v">1er décembre 2026</span></div>
+      <div class="wide"><span class="k">Modules</span><span class="v">AQUA, SOFiMSHA, SOFiLOAD, ASE</span></div>
+      <div class="wide"><span class="k">Publication</span><span class="v">2 décembre 2026, sur LinkedIn</span></div>
+      <div class="wide"><span class="k">Vérification</span><span class="v">Moment sur pile : 124,11 kN·m à la main avec la déformation d&#x27;effort tranchant, 124,11 kN·m dans SOFiSTiK.</span></div>
+    </aside>
+    <aside class="liens" aria-label="Pour aller plus loin">
+      <h3>Fiches liées</h3>
+      <ul><li><a href="../../formulaire/#fiche-m-01">M-01 · Poutre continue à deux travées égales sous charge répartie</a></li><li><a href="../../formulaire/#fiche-m-02">M-02 · Effet de la déformation d&#x27;effort tranchant sur le moment d&#x27;appui</a></li><li><a href="../../formulaire/#fiche-ef-01">EF-01 · Les quatre étapes d&#x27;un calcul statique linéaire</a></li><li><a href="../../formulaire/#fiche-ef-02">EF-02 · Une charge répartie n&#x27;est pas partagée entre les nœuds</a></li></ul>
+      <h3>Code</h3>
+      <p><a href="../../codes/#code-ed1">Fichier Teddy de l’édition</a></p>
+    </aside>
+  </div>
+  <div class="pager"><span></span><a href="../../articles/ou-sont-vos-appuis/">Édition 2 : Où sont vraiment vos appuis ? →</a></div>
+</section>
+</main>
+
+<footer class="pied"><div>
+  <span>Ouvrages d'art en pratique · site pédagogique indépendant, sans lien avec SOFiSTiK AG ni avec l'AFGC.</span>
+  <span>Les exemples sont des cas d'école. Ils ne remplacent ni les normes ni une étude.</span>
+</div></footer>
+<script src="../../js/site.js"></script>
+</body>
+</html>

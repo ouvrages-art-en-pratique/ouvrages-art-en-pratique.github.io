@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaire · Ouvrages d&#x27;art en pratique</title>
+<meta name="description" content="Dix-sept fiches pour l&#x27;ingénieur ouvrages d&#x27;art : poutre continue, effort tranchant, poussée d&#x27;appuis excentrés, raideur des appareils d&#x27;appui, commandes SOFiSTiK. Chaque formule a son exemple chiffré et ses preuves.">
+<meta name="author" content="Abderrahmen OMRI">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ouvrages d&#x27;art en pratique">
+<meta property="og:title" content="Formulaire">
+<meta property="og:description" content="Dix-sept fiches pour l&#x27;ingénieur ouvrages d&#x27;art : poutre continue, effort tranchant, poussée d&#x27;appuis excentrés, raideur des appareils d&#x27;appui, commandes SOFiSTiK. Chaque formule a son exemple chiffré et ses preuves.">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://ouvrages-art-en-pratique.github.io/formulaire/">
+<meta property="og:url" content="https://ouvrages-art-en-pratique.github.io/formulaire/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-root="../">
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="../" aria-label="Ouvrages d'art en pratique, accueil">
+      <svg viewBox="0 0 62 30" aria-hidden="true"><rect x="6" y="6" width="50" height="7" style="fill:var(--bleu);fill-opacity:0.14;stroke:var(--noir);stroke-width:2"/><path d="M10 13 l-6 10 h12 z M52 13 l-6 10 h12 z" style="fill:none;stroke:var(--bleu);stroke-width:2;stroke-linejoin:round"/><path d="M3 23 h14" style="stroke:var(--bleu);stroke-width:3"/><path d="M45 27 h14" style="stroke:var(--bleu);stroke-width:2"/></svg>
+      <span class="brand-name">Ouvrages d'art en pratique</span>
+    </a>
+    <div class="search" role="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Chercher : ressort, SPRI, Timoshenko…" aria-label="Chercher dans le site" aria-controls="resultats">
+      <ul class="results" id="resultats" hidden></ul>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Rubriques du site">
+    <a href="../">Accueil</a>
+    <a href="../articles/">Articles</a>
+    <a href="../formulaire/" aria-current="page">Formulaire</a>
+    <a href="../codes/">Codes Teddy</a>
+    <a href="../themes/">Thèmes</a>
+    <a href="../references/">Références</a>
+    <a href="../a-propos/">À propos</a>
+  </nav>
+</header>
+
+<main>
+<section class="view">
+  <div class="head">
+    <p class="eyebrow">Formulaire</p>
+    <h1>Les résultats à garder sous la main</h1>
+    <p class="lead">Une fiche par résultat : la formule, un exemple chiffré et ce qui le prouve.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrer par rubrique"><button type="button" class="chip" id="filtre-toutes" data-rub="toutes" aria-pressed="true">Toutes</button><button type="button" class="chip" id="filtre-mecanique" data-rub="mecanique" aria-pressed="false">Mécanique des structures</button><button type="button" class="chip" id="filtre-ouvrages" data-rub="ouvrages" aria-pressed="false">Ponts et ouvrages d&#x27;art</button><button type="button" class="chip" id="filtre-elements-finis" data-rub="elements-finis" aria-pressed="false">Éléments finis</button><button type="button" class="chip" id="filtre-sofistik" data-rub="sofistik" aria-pressed="false">SOFiSTiK en pratique</button></div>
+  <p class="muted" id="compte-fiches">17 fiches</p>
+  <div class="fiches">
+<article class="fiche" id="fiche-m-01" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-01 · Mécanique des structures</span><h3>Poutre continue à deux travées égales sous charge répartie</h3></div>
+<div class="formule"><span>M appui = q L² / 8</span><span>R rive = 3 q L / 8</span><span>R centre = 5 q L / 4</span><span>M travée max = 9 q L² / 128, à 3 L / 8 de la rive</span><span>θ rive = q L³ / (48 EI)</span></div>
+<p>Inertie constante, appuis simples, poutre d&#x27;Euler-Bernoulli. Les efforts ne dépendent pas de EI.</p>
+<div class="ex"><b>Exemple chiffré</b><p>L = 10 m, q = 10 kN/m : 125,0 kN·m sur l&#x27;appui central, réactions de 37,5, 125,0 et 37,5 kN, 70,3 kN·m en travée à 3,75 m de la rive.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>Méthode des déplacements, trois rotations inconnues.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2026 donne 124,11 et 70,65 kN·m : il ajoute la déformation d&#x27;effort tranchant (fiche M-02). Somme des réactions : 200,0 kN.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/que-fait-le-logiciel/">Que fait vraiment le logiciel quand on clique sur « Calculer » ?</a></p>
+</article>
+<article class="fiche" id="fiche-m-02" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-02 · Mécanique des structures</span><h3>Effet de la déformation d&#x27;effort tranchant sur le moment d&#x27;appui</h3></div>
+<div class="formule"><span>φ = 12 EI / (G Av L²)</span><span>M appui = (q L² / 8) × 4 / (4 + φ)</span></div>
+<p>C&#x27;est la poutre de Timoshenko. La formule vaut pour deux travées égales sous charge répartie. Av est l&#x27;aire de cisaillement, 5/6 b h pour un rectangle.</p>
+<div class="ex"><b>Exemple chiffré</b><p>Section 0,50 × 1,00 m, L = 10 m, ν = 0,2 : φ = 0,029 et M appui = 124,11 kN·m, soit 0,7 % de moins que q L² / 8.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>124,11 kN·m sur l&#x27;appui, 70,65 kN·m en travée.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2026 : 124,11 et 70,65 kN·m, avec un seul élément par travée.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/que-fait-le-logiciel/">Que fait vraiment le logiciel quand on clique sur « Calculer » ?</a></p>
+</article>
+<article class="fiche" id="fiche-m-03" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-03 · Mécanique des structures</span><h3>Rotation d&#x27;about d&#x27;une poutre isostatique sous charge répartie</h3></div>
+<div class="formule"><span>θ = q L³ / (24 EI)</span><span>écartement de deux points situés à e sous l&#x27;axe : δ = 2 e θ</span></div>
+<p>C&#x27;est cette rotation qui fait travailler un appui placé sous l&#x27;axe.</p>
+<div class="ex"><b>Exemple chiffré</b><p>L = 20 m, 0,50 × 1,00 m, C30/37 (Ecm = 32 837 MPa), q = 10 kN/m : θ = 2,436 mrad. Avec e = 0,50 m, δ = 2,44 mm.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>2,436 mrad et 2,436 mm.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2026 : rotation de 2,436 mrad, glissement de l&#x27;appui mobile de 2,436 mm.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/ou-sont-vos-appuis/">Où sont vraiment vos appuis ?</a></p>
+</article>
+<article class="fiche" id="fiche-m-04" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-04 · Mécanique des structures</span><h3>Poussée entre deux appuis fixes placés sous l&#x27;axe</h3></div>
+<div class="formule"><span>H = (q L² / 12) × e / (i² + e²),  i² = I / A</span><span>rectangle, e = h / 2 :  H e = q L² / 16</span></div>
+<p>Le moment en travée tombe alors à q L² / 16, la moitié du moment isostatique, quelles que soient la portée et la hauteur.</p>
+<div class="ex"><b>Exemple chiffré</b><p>L = 20 m, h = 1,00 m, q = 10 kN/m : H = 500 kN, 250 kN·m en travée et −250 kN·m au droit des appuis.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>Compatibilité : H L / EA + H e² L / EI = 2 e θ.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027, liaison cinématique : 500,0 kN. Avec une barre très raide : 499,0 kN (2026 et 2027).</span></li><li class="preuve"><span class="tag doc">Documentation</span><span>Guide AFGC, partie 2, § C.5.3 : appareils d&#x27;appui à leur position réelle.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/ou-sont-vos-appuis/">Où sont vraiment vos appuis ?</a></p>
+</article>
+<article class="fiche" id="fiche-m-05" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-05 · Mécanique des structures</span><h3>Raideur de la structure vue depuis ses appuis</h3></div>
+<div class="formule"><span>K₀ = 2 / (L / EA + e² L / EI)</span><span>H = H∞ × K / (K + K₀)</span></div>
+<p>K est la raideur horizontale de chaque appui, H∞ la poussée avec deux appuis fixes. En dessous de K₀ / 100 l&#x27;appui se comporte comme un appui glissant (1 % de la poussée), au-dessus de 100 K₀ comme un appui fixe (99 %).</p>
+<div class="ex"><b>Exemple chiffré</b><p>Poutre de 20 m, 0,50 × 1,00 m, appareils 0,50 m sous l&#x27;axe : K₀ = 410 457 kN/m. Pour K = 1 350, 10⁵ et 10⁷ kN/m : H = 1,6, 98,0 et 480,3 kN.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>Trois souplesses en série : la poutre comprimée, la poutre fléchie par H e, les deux ressorts.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : six raideurs de 1 350 à 10⁷ kN/m, mêmes poussées à 0,05 kN près.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-m-06" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-06 · Mécanique des structures</span><h3>Poussée sous une variation uniforme de température</h3></div>
+<div class="formule"><span>H = (α ΔT L / 2) × K₀ × K / (K + K₀)</span></div>
+<p>Même K₀ que pour la charge répartie. Deux appuis fixes dans la même direction bloquent deux fois le même mouvement.</p>
+<div class="ex"><b>Exemple chiffré</b><p>ΔT = +30 K, α = 10⁻⁵ /K, L = 20 m : allongement libre de 6,0 mm. Deux appuis fixes : H = 1 231,4 kN et −616 kN·m sur toute la longueur. Deux appareils de 1 350 kN/m : H = 4,0 kN.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>1 231,4 kN et 4,0 kN.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : 1 231,4 kN et 4,0 kN.</span></li><li class="preuve"><span class="tag doc">Documentation</span><span>Guide AFGC, partie 1, § A.4 : supprimer les mouvements de corps rigide sans en bloquer aucun deux fois.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-m-07" data-rub="mecanique">
+<div class="f-head"><span class="f-num">M-07 · Mécanique des structures</span><h3>Une barre de liaison est un ressort en série</h3></div>
+<div class="formule"><span>f = l³ / (3 EI) + l / (G As)</span><span>H = Δ libre / (L / EA + e² L / EI + 2 / K + 2 f)</span></div>
+<p>f est la souplesse de la barre de longueur l, As son aire de cisaillement. Une barre n&#x27;est « rigide » que si sa raideur 1 / f vaut 100 à 1 000 fois K₀.</p>
+<div class="ex"><b>Exemple chiffré</b><p>Barre de 0,50 m. Section 3,00 × 3,00 m : 1,98 × 10⁸ kN/m, H = 499,0 kN. Section 0,50 × 0,50 m : 2,39 × 10⁶ kN/m, H = 426,6 kN, soit 15 % de moins.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>498,96 et 426,62 kN.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : 499,0 et 426,6 kN.</span></li><li class="preuve"><span class="tag doc">Documentation</span><span>Guide AFGC, partie 2, § C.6.6 : définir soi-même la raideur d&#x27;un élément « rigide » et tester son influence.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-oa-01" data-rub="ouvrages">
+<div class="f-head"><span class="f-num">OA-01 · Ponts et ouvrages d&#x27;art</span><h3>Raideur horizontale d&#x27;un appareil d&#x27;appui en élastomère fretté</h3></div>
+<div class="formule"><span>K = G × a × b / Tq</span></div>
+<p>a × b est la surface en plan, Tq l&#x27;épaisseur d&#x27;élastomère. G = 0,9 MPa ; le module est doublé pour un effort rapide comme le freinage.</p>
+<div class="ex"><b>Exemple chiffré</b><p>Appareil de 150 × 200 mm, Tq = 20 mm : K = 1 350 kN/m, et 2 700 kN/m pour un effort rapide.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Guide Sétra « Appareils d&#x27;appui en élastomère fretté », juillet 2007, § 3.2 et § 3.3, d&#x27;après la NF EN 1337-3.</span></li><li class="preuve"><span class="tag main">Main</span><span>Application numérique.</span></li><li class="preuve"><span class="tag hyp">Hypothèse</span><span>Raideur verticale, raideur en rotation et frottement ne sont pas traités ici.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-oa-02" data-rub="ouvrages">
+<div class="f-head"><span class="f-num">OA-02 · Ponts et ouvrages d&#x27;art</span><h3>Raideur en tête d&#x27;une pile encastrée en pied</h3></div>
+<div class="formule"><span>K = 3 EI / h³</span></div>
+<p>Un appareil fixe n&#x27;est jamais plus raide que ce qui le porte : c&#x27;est cette raideur qu&#x27;il faut donner à l&#x27;appui.</p>
+<div class="ex"><b>Exemple chiffré</b><p>C30/37. Pile circulaire de 1,00 m de diamètre, h = 6 m : 22 387 kN/m. Voile de 3,00 × 0,80 m, h = 5 m, dans son sens fort : 1,419 × 10⁶ kN/m.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>Console en flexion seule.</span></li><li class="preuve"><span class="tag hyp">Hypothèse</span><span>Fondation infiniment raide et déformation d&#x27;effort tranchant négligée : la raideur réelle est plus faible.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-oa-03" data-rub="ouvrages">
+<div class="f-head"><span class="f-num">OA-03 · Ponts et ouvrages d&#x27;art</span><h3>Appareil, fût et fondation : des souplesses en série</h3></div>
+<div class="formule"><span>1 / K = 1 / K appareil + 1 / K fût + 1 / K fondation</span></div>
+<p>Les souplesses s&#x27;additionnent et c&#x27;est l&#x27;élément le plus souple qui commande. Les efforts horizontaux se répartissent ensuite entre les appuis selon leurs raideurs.</p>
+<div class="ex"><b>Exemple chiffré</b><p>Sur la poutre de la fiche M-05, le même appareil fixe donne 26 kN sur la pile de la fiche OA-02 et 388 kN sur le voile.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Guide Sétra de 2007, § 4.4 : souplesses de l&#x27;appareil, du fût et de la fondation.</span></li><li class="preuve"><span class="tag main">Main</span><span>25,9 kN (5,2 %) et 387,8 kN (77,6 %).</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-ef-01" data-rub="elements-finis">
+<div class="f-head"><span class="f-num">EF-01 · Éléments finis</span><h3>Les quatre étapes d&#x27;un calcul statique linéaire</h3></div>
+<p>Les déplacements sont le seul résultat primaire. Efforts et contraintes sont obtenus par dérivation, donc moins précis.</p>
+<ol class="pts"><li>Pour chaque élément : une matrice de rigidité, et les charges ramenées aux nœuds.</li><li>Assemblage en une seule matrice, puis conditions d&#x27;appui.</li><li>Résolution de K · q = F. Les inconnues sont les déplacements et rotations des nœuds.</li><li>Déduction du reste, élément par élément : déformations, efforts, contraintes, réactions.</li></ol>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Guide AFGC, partie 1, § A.1 et partie 2, chapitre A.</span></li><li class="preuve"><span class="tag main">Main</span><span>Refait sur une poutre continue (fiche M-01).</span></li></ul></div>
+<p class="src">Article : <a href="../articles/que-fait-le-logiciel/">Que fait vraiment le logiciel quand on clique sur « Calculer » ?</a></p>
+</article>
+<article class="fiche" id="fiche-ef-02" data-rub="elements-finis">
+<div class="f-head"><span class="f-num">EF-02 · Éléments finis</span><h3>Une charge répartie n&#x27;est pas partagée entre les nœuds</h3></div>
+<div class="formule"><span>poutre sous q :  M nœuds = ± q L² / 12</span></div>
+<p>La charge est remplacée par les efforts qui produisent le même travail selon l&#x27;interpolation de l&#x27;élément. Pour une poutre, ce sont les moments d&#x27;encastrement parfait.</p>
+<div class="ex"><b>Exemple chiffré</b><p>L = 10 m, q = 10 kN/m : ± 83,3 kN·m. Le moment sur l&#x27;appui central vaut 83,3 + 41,7 = 125 kN·m.</p></div>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag main">Main</span><span>Moments d&#x27;encastrement parfait, puis effet des rotations.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/que-fait-le-logiciel/">Que fait vraiment le logiciel quand on clique sur « Calculer » ?</a></p>
+</article>
+<article class="fiche" id="fiche-ef-03" data-rub="elements-finis">
+<div class="f-head"><span class="f-num">EF-03 · Éléments finis</span><h3>Trois contrôles sur les appuis d&#x27;un modèle</h3></div>
+<ul class="pts"><li>La somme des réactions est égale à la charge appliquée.</li><li>La structure est stable dans les six directions, et les blocages qui ne servent qu&#x27;à la stabilité ont une réaction nulle.</li><li>Les cas limites redonnent le résultat connu : raideur très faible pour l&#x27;appui glissant, très forte pour l&#x27;appui fixe.</li></ul>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Guide AFGC, partie 2, § C.5.1 (stabilité) et § C.6.1 (cas de charge simples).</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : 1 800,0 kN pour neuf poutres de 200 kN, colonnes P-Y, M-X et M-Z vides dans la sortie d&#x27;ASE.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-sof-01" data-rub="sofistik">
+<div class="f-head"><span class="f-num">SOF-01 · SOFiSTiK en pratique</span><h3>SPRI : un appui élastique dans SOFiMSHA</h3></div>
+<pre class="teddy"><code><span class="l"><span class="c-k">SPRI</span> <span class="c-p">NO</span> 111 <span class="c-p">NA</span> 111 <span class="c-p">DX</span> 1 <span class="c-p">CP</span> 1350   <span class="c-g">$ ressort horizontal vers le sol</span></span></code></pre>
+<ul class="pts"><li>Sans second nœud (NE), le ressort relie le nœud au sol. Avec NE, il relie deux nœuds.</li><li>CP agit dans la direction donnée par DX, DY, DZ. CT agit dans le plan perpendiculaire. CM agit en rotation.</li><li>Entre deux nœuds éloignés, un ressort sans raideur transversale peut fausser l&#x27;équilibre des moments.</li></ul>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Notice SOFiMSHA 2027, § 3.20.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : six ressorts de 1 350 à 10⁷ kN/m, déplacement du ressort égal à H / K.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-sof-02" data-rub="sofistik">
+<div class="f-head"><span class="f-num">SOF-02 · SOFiSTiK en pratique</span><h3>NODE … FIX KF : une liaison cinématique</h3></div>
+<pre class="teddy"><code><span class="l"><span class="c-k">NODE</span> <span class="c-p">NO</span> 101 <span class="c-p">FIX</span> KF <span class="c-p">NR1</span> 111   <span class="c-g">$ le noeud 101 suit le noeud 111 comme un corps rigide</span></span></code></pre>
+<ul class="pts"><li>La liaison s&#x27;écrit dans un enregistrement séparé de celui qui donne la position du nœud.</li><li>Elle relie les degrés de liberté par une équation et n&#x27;ajoute aucune raideur.</li><li>Elle ne convient pas à un calcul géométriquement non linéaire.</li></ul>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Notice SOFiMSHA 2027, § 3.10.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : H = 500,0 kN, la valeur exacte du calcul à la main.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-sof-03" data-rub="sofistik">
+<div class="f-head"><span class="f-num">SOF-03 · SOFiSTiK en pratique</span><h3>LOOP sur un tableau de valeurs</h3></div>
+<pre class="teddy"><code><span class="l"><span class="c-k">LET</span><span class="c-m">#K</span> 1350,1E4,1E5,4.1E5,1E6,1E7</span><span class="l"><span class="c-k">LOOP</span><span class="c-m">#I</span> K</span><span class="l">  <span class="c-k">LET</span><span class="c-m">#M</span> <span class="c-m">#I</span>+1</span><span class="l">  <span class="c-k">SPRI</span> <span class="c-p">NO</span> 100*<span class="c-m">#M</span>+11 <span class="c-p">NA</span> 100*<span class="c-m">#M</span>+11 <span class="c-p">DX</span> 1 <span class="c-p">CP</span> <span class="c-m">#K</span>(<span class="c-m">#I</span>)</span><span class="l"><span class="c-k">ENDLOOP</span></span></code></pre>
+<ul class="pts"><li>Dans LOOP, le nom du tableau s&#x27;écrit sans le signe #.</li><li>L&#x27;indice de boucle part de 0.</li><li>Les boucles peuvent être imbriquées.</li></ul>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Notice CADINP 2027, § 1.2.14 et § 1.2.18.</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : six modèles créés par la boucle du fichier de l&#x27;édition 3, 0 erreur, 0 avertissement.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+<article class="fiche" id="fiche-sof-04" data-rub="sofistik">
+<div class="f-head"><span class="f-num">SOF-04 · SOFiSTiK en pratique</span><h3>Charge répartie et température sur des poutres</h3></div>
+<pre class="teddy"><code><span class="l"><span class="c-k">LC</span> <span class="c-p">NO</span> 1 <span class="c-p">TYPE</span> <span class="c-s">&#x27;none&#x27;</span> <span class="c-p">FACD</span> 0.0 <span class="c-p">TITL</span> <span class="c-s">&#x27;q = 10 kN/m&#x27;</span></span><span class="l">  <span class="c-k">BEAM</span> <span class="c-p">GRP</span> 1,2,3,4,5,6,7,8,9 <span class="c-p">TYPE</span> PZZ <span class="c-p">PA</span> 10.0   <span class="c-g">$ kN/m</span></span><span class="l"><span class="c-k">LC</span> <span class="c-p">NO</span> 2 <span class="c-p">TYPE</span> <span class="c-s">&#x27;none&#x27;</span> <span class="c-p">FACD</span> 0.0 <span class="c-p">TITL</span> <span class="c-s">&#x27;dT = +30 K&#x27;</span></span><span class="l">  <span class="c-k">BEAM</span> <span class="c-p">GRP</span> 1,2,3,4,5,6,7,8,9 <span class="c-p">TYPE</span> DT <span class="c-p">PA</span> 30.0    <span class="c-g">$ K</span></span></code></pre>
+<ul class="pts"><li>FACD 0.0 : le poids propre n&#x27;est pas ajouté au cas de charge.</li><li>Dans ASE, LC ALL calcule tous les cas de charge définis dans SOFiLOAD.</li></ul>
+<div><span class="lbl">Ce qui le prouve</span><ul class="preuves"><li class="preuve"><span class="tag doc">Documentation</span><span>Notices SOFiLOAD 2027, § 3.10 (BEAM) et ASE 2027, § 3.29 (LC).</span></li><li class="preuve"><span class="tag test">Logiciel</span><span>SOFiSTiK 2027 : somme des réactions de 1 800,0 kN sous q, nulle sous ΔT.</span></li></ul></div>
+<p class="src">Article : <a href="../articles/fixe-glissant-ou-ressort/">Fixe, glissant… ou ressort ?</a></p>
+</article>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div>
+  <span>Ouvrages d'art en pratique · site pédagogique indépendant, sans lien avec SOFiSTiK AG ni avec l'AFGC.</span>
+  <span>Les exemples sont des cas d'école. Ils ne remplacent ni les normes ni une étude.</span>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
